@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix an arbitrary positive integer $k$.",
+      "id": "positive-exponent",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 1 ≤ k → akpTwoLengthWitness k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $w=(w_i)_{i\\in\\mathbb{Z}}$ be a bi-infinite word on a finite nonempty alphabet.",
+      "id": "bi-infinite-word",
+      "lean_fragment": "∃ (r : ℕ) (w : ℤ → Fin r) (l₁ l₂ : ℕ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $\\ell>0$, the cut between $w_i$ and $w_{i+1}$ has a centered abelian $2k$-power of period length $\\ell$ if the factor $w_{i-\\ell k+1}\\cdots w_{i+\\ell k}$ is the concatenation of $2k$ consecutive blocks of length $\\ell$, each with the same number of occurrences of every letter.",
+      "id": "centered-power",
+      "lean_fragment": "def akpCenteredAbelianPower {r : ℕ} (w : ℤ → Fin r) (k l : ℕ) (i : ℤ) : Prop :=\n  0 < l ∧ ∀ j : ℕ, j < 2 * k → ∀ a : Fin r,\n    (List.ofFn fun t : Fin l => w ((i - l * k + 1 + j * l) + t)).count a =\n      (List.ofFn fun t : Fin l => w ((i - l * k + 1) + t)).count a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist such a word $w$ and two positive integers $\\ell_1,\\ell_2$ such that every cut has a centered abelian $2k$-power of period length $\\ell_1$ or $\\ell_2$",
+      "id": "fixed-lengths-at-each-cut",
+      "lean_fragment": "∃ (r : ℕ) (w : ℤ → Fin r) (l₁ l₂ : ℕ),\n    0 < l₁ ∧ 0 < l₂ ∧\n      (∀ i : ℤ, akpCenteredAbelianPower w k l₁ i ∨ akpCenteredAbelianPower w k l₂ i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The two candidate block lengths are fixed for the whole word. The choice between them can vary with the cut. The original definition uses nonempty powers, so the exponent and all realized block lengths are positive. If only one candidate can be used, the same positive length can be listed twice.",
+      "id": "repeat-and-cut-choice",
+      "lean_fragment": "def akpTwoLengthWitness (k : ℕ) : Prop :=\n  ∃ (r : ℕ) (w : ℤ → Fin r) (l₁ l₂ : ℕ),\n    0 < l₁ ∧ 0 < l₂ ∧\n      (∀ i : ℤ, akpCenteredAbelianPower w k l₁ i ∨ akpCenteredAbelianPower w k l₂ i) ∧\n      ¬ akpOrdinaryPeriodic w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and $w$ has no positive integer period $p$ satisfying $w_{n+p}=w_n$ for every $n\\in\\mathbb{Z}$?",
+      "id": "ordinary-nonperiodicity",
+      "lean_fragment": "def akpOrdinaryPeriodic {r : ℕ} (w : ℤ → Fin r) : Prop :=\n  ∃ p : ℕ, 0 < p ∧ ∀ n : ℤ, w (n + p) = w n\n\n/-- A nonperiodic word witnessing the two-length condition for exponent 2k. -/\ndef akpTwoLengthWitness (k : ℕ) : Prop :=\n  ∃ (r : ℕ) (w : ℤ → Fin r) (l₁ l₂ : ℕ),\n    0 < l₁ ∧ 0 < l₂ ∧\n      (∀ i : ℤ, akpCenteredAbelianPower w k l₁ i ∨ akpCenteredAbelianPower w k l₂ i) ∧\n      ¬ akpOrdinaryPeriodic w",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1a84a387933af1ac70ed14ada2a84865dcb58dfc",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean statement records the affirmative existence question with the paper's cut and letter-count conventions. The fixed TrureTuring theorem yields ordinary periodicity for every positive k under the two-length condition and supplies a disproof.",
+      "credit": "Sergey Avgustinovich, Juhani Karhumäki, and Svetlana Puzynina posed the centered question in Open problem 6.2 of the 2012 journal paper. TrureTuring resolution #17818 gives the later formal negative answer.",
+      "motivation": "One fixed centered block length forces ordinary periodicity, and Theorem 3.2 gives nonperiodic words using three lengths. Problem 6.2 asks about the intervening case of two fixed lengths.",
+      "statement": "Fix an arbitrary positive integer $k$. Let $w=(w_i)_{i\\in\\mathbb{Z}}$ be a bi-infinite word on a finite nonempty alphabet. For $\\ell>0$, the cut between $w_i$ and $w_{i+1}$ has a centered abelian $2k$-power of period length $\\ell$ if the factor $w_{i-\\ell k+1}\\cdots w_{i+\\ell k}$ is the concatenation of $2k$ consecutive blocks of length $\\ell$, each with the same number of occurrences of every letter.\n\nDoes there exist such a word $w$ and two positive integers $\\ell_1,\\ell_2$ such that every cut has a centered abelian $2k$-power of period length $\\ell_1$ or $\\ell_2$, and $w$ has no positive integer period $p$ satisfying $w_{n+p}=w_n$ for every $n\\in\\mathbb{Z}$?",
+      "title": "Two centered abelian period lengths (Avgustinovich–Karhumäki–Puzynina, Problem 6.2)"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 目标保留原问的肯定存在命题，逐字母计数并沿用原文切口约定。固定上游声明对每个正整数 k 证明两种块长条件推出普通周期性，因而否证该命题。",
+      "credit": "Sergey Avgustinovich、Juhani Karhumäki 与 Svetlana Puzynina 在 2012 年期刊论文的开放问题 6.2 提出居中情形。TrureTuring 解题记录 #17818 给出后续形式化否证。",
+      "motivation": "一个固定的居中块长迫使普通周期性，论文定理 3.2 则构造了使用三个块长的非周期词。开放问题 6.2 问两个固定块长是否足以允许非周期词。",
+      "statement": "任取正整数 $k$。设 $w=(w_i)_{i\\in\\mathbb{Z}}$ 是有限非空字母表上的双无限词。给定 $\\ell>0$，若因子 $w_{i-\\ell k+1}\\cdots w_{i+\\ell k}$ 由 $2k$ 个长度均为 $\\ell$ 的连续块拼成，且每个字母在各块中的出现次数相同，就称 $w_i$ 与 $w_{i+1}$ 之间的切口有一个周期长度为 $\\ell$ 的居中阿贝尔 $2k$ 次幂。\n\n是否存在这样的词 $w$ 和两个正整数 $\\ell_1,\\ell_2$，使得每个切口都有一个周期长度为 $\\ell_1$ 或 $\\ell_2$ 的居中阿贝尔 $2k$ 次幂，而 $w$ 不存在满足对所有 $n\\in\\mathbb{Z}$ 都有 $w_{n+p}=w_n$ 的正整数周期 $p$？",
+      "title": "两个居中阿贝尔周期长度（Avgustinovich–Karhumäki–Puzynina 问题 6.2）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-123819-FBCE-AKPTwoCenteredAbelianPeriods",
+  "review_scope": {
+    "boundary_cases": "Nonpositive k is outside the nonempty power convention. A candidate nonpositive length never realizes a power, and the other candidate can be repeated if needed. Equal positive candidates are allowed.",
+    "correspondence": {
+      "conclusion": "For each positive k the target asks for a bi-infinite word satisfying those local conditions with no positive ordinary period. It records the affirmative proposition.",
+      "correspondence": "The index formula yields exactly the paper's factor from i-l*k+1 through i+l*k. The natural positive period in Lean is equivalent to the finite repeated block in §2.1.",
+      "definitions": "Integer-indexed words, positive block lengths, pairwise equal letter counts among consecutive blocks, and ordinary periodicity match the paper's definitions.",
+      "hypotheses": "The alphabet is finite and nonempty, k is positive, and one of the same two positive block lengths is realized at every integer cut.",
+      "reviewer": "site-review-GuE6BCTleLW2ZeIyQnUmwGTQzCbVHaNINnKIDN2u254",
+      "scope": "The centered two-length question is the entire target. Section 6.1 varies a bound, and §6.3 asks about global abelian periodicity. The paper already answers the one-sided analogue in §5, Theorem 5.2.",
+      "source_statement": "The target formalizes §6, Open problem 6.2, printed p. 14, in the setting of Sections 2.1–2.2. The affirmative question is retained for every positive k."
+    },
+    "dependencies": "The frozen Target.lean imports Mathlib only. The separate disproof adapter cites the fixed TrureTuring result and unfolds the common letter-count and periodicity predicates.",
+    "domains": "Finite alphabets are represented up to relabelling by Fin r, with w 0 proving nonemptiness. Word indices and cuts range over ℤ, while k, lengths and positive period sizes use ℕ.",
+    "nonvacuity": "The domain and local hypotheses are inhabited by a constant bi-infinite word, for any positive k and lengths, and k = 1 is in scope. Nonperiodicity is the additional requirement ruled out by the upstream theorem.",
+    "preparer": "site-publication-1a84a387933af1ac70ed14ada2a84865dcb58dfc",
+    "reviewer": "site-review-GuE6BCTleLW2ZeIyQnUmwGTQzCbVHaNINnKIDN2u254",
+    "source_sha256": "bad1dd450ef9c3e9799858a8b62f1fe151a5034e5f697b20be466f4563a2bd80",
+    "target_digest": "4fa08f830624f887163fec6e7e55cf1fd00c084c1dad09fd7dd5af3f13fe5c8f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sergey Avgustinovich",
+      "Juhani Karhumäki",
+      "Svetlana Puzynina"
+    ],
+    "locator": "§6, Open problem 6.2, printed p. 14 (PDF p. 12), centered powers.",
+    "path": "README.md",
+    "prior_credit": "The authors note that one centered period length forces ordinary periodicity, and their Theorem 3.2 supplies nonperiodic examples with three lengths. The fixed TrureTuring theorem proves that two candidate centered lengths force ordinary periodicity for each positive exponent over every finite alphabet, giving a negative answer to Problem 6.2.",
+    "revision": "1a84a387933af1ac70ed14ada2a84865dcb58dfc",
+    "sha256": "bad1dd450ef9c3e9799858a8b62f1fe151a5034e5f697b20be466f4563a2bd80"
+  },
+  "source_digest": "bad1dd450ef9c3e9799858a8b62f1fe151a5034e5f697b20be466f4563a2bd80",
+  "sources": {
+    "README.md": {
+      "sha256": "bad1dd450ef9c3e9799858a8b62f1fe151a5034e5f697b20be466f4563a2bd80"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The positive-length blocks around the cut after position i have equal letter counts. -/\ndef akpCenteredAbelianPower {r : ℕ} (w : ℤ → Fin r) (k l : ℕ) (i : ℤ) : Prop :=\n  0 < l ∧ ∀ j : ℕ, j < 2 * k → ∀ a : Fin r,\n    (List.ofFn fun t : Fin l => w ((i - l * k + 1 + j * l) + t)).count a =\n      (List.ofFn fun t : Fin l => w ((i - l * k + 1) + t)).count a\n\n/-- Ordinary periodicity of a bi-infinite word. -/\ndef akpOrdinaryPeriodic {r : ℕ} (w : ℤ → Fin r) : Prop :=\n  ∃ p : ℕ, 0 < p ∧ ∀ n : ℤ, w (n + p) = w n\n\n/-- A nonperiodic word witnessing the two-length condition for exponent 2k. -/\ndef akpTwoLengthWitness (k : ℕ) : Prop :=\n  ∃ (r : ℕ) (w : ℤ → Fin r) (l₁ l₂ : ℕ),\n    0 < l₁ ∧ 0 < l₂ ∧\n      (∀ i : ℤ, akpCenteredAbelianPower w k l₁ i ∨ akpCenteredAbelianPower w k l₂ i) ∧\n      ¬ akpOrdinaryPeriodic w\n\n/-- The affirmative assertion in Open problem 6.2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 1 ≤ k → akpTwoLengthWitness k\n",
+    "state": "preparing",
+    "target_digest": "4fa08f830624f887163fec6e7e55cf1fd00c084c1dad09fd7dd5af3f13fe5c8f"
+  },
+  "target_id": "proposition"
+}
