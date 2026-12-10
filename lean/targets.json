@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-123819-FBCE-AKPTwoCenteredAbelianPeriods",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix an arbitrary positive integer $k$. Let $w=(w_i)_{i\\in\\mathbb{Z}}$ be a bi-infinite word on a finite nonempty alphabet. For $\\ell>0$, the cut between $w_i$ and $w_{i+1}$ has a centered abelian $2k$-power of period length $\\ell$ if the factor $w_{i-\\ell k+1}\\cdots w_{i+\\ell k}$ is the concatenation of $2k$ consecutive blocks of length $\\ell$, each with the same number of occurrences of every letter.\n\nDoes there exist such a word $w$ and two positive integers $\\ell_1,\\ell_2$ such that every cut has a centered abelian $2k$-power of period length $\\ell_1$ or $\\ell_2$, and $w$ has no positive integer period $p$ satisfying $w_{n+p}=w_n$ for every $n\\in\\mathbb{Z}$?",
+          "title": "Two centered abelian period lengths (Avgustinovich–Karhumäki–Puzynina, Problem 6.2)",
+          "value": "The question locates the threshold between one centered period length, which forces global periodicity, and three, which permit nonperiodic words."
+        },
+        "zh": {
+          "statement": "任取正整数 $k$。设 $w=(w_i)_{i\\in\\mathbb{Z}}$ 是有限非空字母表上的双无限词。给定 $\\ell>0$，若因子 $w_{i-\\ell k+1}\\cdots w_{i+\\ell k}$ 由 $2k$ 个长度均为 $\\ell$ 的连续块拼成，且每个字母在各块中的出现次数相同，就称 $w_i$ 与 $w_{i+1}$ 之间的切口有一个周期长度为 $\\ell$ 的居中阿贝尔 $2k$ 次幂。\n\n是否存在这样的词 $w$ 和两个正整数 $\\ell_1,\\ell_2$，使得每个切口都有一个周期长度为 $\\ell_1$ 或 $\\ell_2$ 的居中阿贝尔 $2k$ 次幂，而 $w$ 不存在满足对所有 $n\\in\\mathbb{Z}$ 都有 $w_{n+p}=w_n$ 的正整数周期 $p$？",
+          "title": "两个居中阿贝尔周期长度（Avgustinovich–Karhumäki–Puzynina 问题 6.2）",
+          "value": "一个居中周期长度迫使整条词周期，三个长度允许非周期词。本题询问介于两者之间的两个长度能否允许非周期词。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sergey Avgustinovich",
+          "Juhani Karhumäki",
+          "Svetlana Puzynina"
+        ],
+        "locator": "§6, Open problem 6.2, printed p. 14 (PDF p. 12), centered powers.",
+        "path": "README.md",
+        "prior_credit": "The authors note that one centered period length forces ordinary periodicity, and their Theorem 3.2 supplies nonperiodic examples with three lengths. The fixed TrureTuring theorem proves that two candidate centered lengths force ordinary periodicity for each positive exponent over every finite alphabet, giving a negative answer to Problem 6.2.",
+        "revision": "1a84a387933af1ac70ed14ada2a84865dcb58dfc",
+        "sha256": "bad1dd450ef9c3e9799858a8b62f1fe151a5034e5f697b20be466f4563a2bd80"
+      },
+      "state": "preparing",
+      "target_digest": "4fa08f830624f887163fec6e7e55cf1fd00c084c1dad09fd7dd5af3f13fe5c8f"
+    }
+  }
 }
