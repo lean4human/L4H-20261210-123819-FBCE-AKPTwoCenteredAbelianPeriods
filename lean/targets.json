@@ -24,6 +24,30 @@
           "value": "一个居中周期长度迫使整条词周期，三个长度允许非周期词。本题询问介于两者之间的两个长度能否允许非周期词。"
         }
       },
+      "review": {
+        "boundary_cases": "Nonpositive k is outside the nonempty power convention. A candidate nonpositive length never realizes a power, and the other candidate can be repeated if needed. Equal positive candidates are allowed.",
+        "correspondence": {
+          "conclusion": "For each positive k the target asks for a bi-infinite word satisfying those local conditions with no positive ordinary period. It records the affirmative proposition.",
+          "correspondence": "The index formula yields exactly the paper's factor from i-l*k+1 through i+l*k. The natural positive period in Lean is equivalent to the finite repeated block in §2.1.",
+          "definitions": "Integer-indexed words, positive block lengths, pairwise equal letter counts among consecutive blocks, and ordinary periodicity match the paper's definitions.",
+          "hypotheses": "The alphabet is finite and nonempty, k is positive, and one of the same two positive block lengths is realized at every integer cut.",
+          "reviewer": "site-review-GuE6BCTleLW2ZeIyQnUmwGTQzCbVHaNINnKIDN2u254",
+          "scope": "The centered two-length question is the entire target. Section 6.1 varies a bound, and §6.3 asks about global abelian periodicity. The paper already answers the one-sided analogue in §5, Theorem 5.2.",
+          "source_statement": "The target formalizes §6, Open problem 6.2, printed p. 14, in the setting of Sections 2.1–2.2. The affirmative question is retained for every positive k."
+        },
+        "dependencies": "The frozen Target.lean imports Mathlib only. The separate disproof adapter cites the fixed TrureTuring result and unfolds the common letter-count and periodicity predicates.",
+        "domains": "Finite alphabets are represented up to relabelling by Fin r, with w 0 proving nonemptiness. Word indices and cuts range over ℤ, while k, lengths and positive period sizes use ℕ.",
+        "evidence": {
+          "audit_sha256": "f584650b27cf617bf3d29ef373069f372caa29ec2e4b3a2d9e9152621949da81",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8ec16adf64c41f1f55fa47ed152c2f85f4233731ad583b04f8de55320cdcc202"
+        },
+        "nonvacuity": "The domain and local hypotheses are inhabited by a constant bi-infinite word, for any positive k and lengths, and k = 1 is in scope. Nonperiodicity is the additional requirement ruled out by the upstream theorem.",
+        "preparer": "site-publication-1a84a387933af1ac70ed14ada2a84865dcb58dfc",
+        "reviewer": "site-review-GuE6BCTleLW2ZeIyQnUmwGTQzCbVHaNINnKIDN2u254",
+        "source_sha256": "bad1dd450ef9c3e9799858a8b62f1fe151a5034e5f697b20be466f4563a2bd80",
+        "target_digest": "4fa08f830624f887163fec6e7e55cf1fd00c084c1dad09fd7dd5af3f13fe5c8f"
+      },
       "source": {
         "authors": [
           "Sergey Avgustinovich",
@@ -36,7 +60,7 @@
         "revision": "1a84a387933af1ac70ed14ada2a84865dcb58dfc",
         "sha256": "bad1dd450ef9c3e9799858a8b62f1fe151a5034e5f697b20be466f4563a2bd80"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4fa08f830624f887163fec6e7e55cf1fd00c084c1dad09fd7dd5af3f13fe5c8f"
     }
   }
