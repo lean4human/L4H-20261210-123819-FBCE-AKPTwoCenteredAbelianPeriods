@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The guard excludes zero and the natural-number domain excludes negative k. At k = 1 the centered power is an abelian square.",
+      "clause": "positive-exponent",
+      "conclusion": "For each admissible k the proposition asserts existence of a witness for that k. The witness may depend on k.",
+      "definitions": "The parameter k counts the blocks on one side of the cut. The centered power consists of 2*k blocks altogether.",
+      "dependencies": "The natural-number guard and akpTwoLengthWitness suffice to read this binder. The rigidity theorem is only used in the subsequent disproof.",
+      "hypotheses": "Section 2.2 requires a nonempty abelian power. With an integer number of blocks, a nonempty centered power requires positive k.",
+      "nonvacuity": "The exponent guard has a concrete instance at k = 1, independently of whether the requested nonperiodic witness exists.",
+      "quantifiers": "The positive parameter is arbitrary, so the outer binder ranges over all natural k with 1 ≤ k and is placed before the existence of a witness.",
+      "scope_and_credit": "The target preserves the affirmative question of Avgustinovich, Karhumäki, and Puzynina at every meaningful integer k in §6, Problem 6.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For r = 0 evaluation at zero would give an inhabitant of Fin 0, which is impossible. The only one-letter words are constant.",
+      "clause": "bi-infinite-word",
+      "conclusion": "The proposed witness is a single word defined on the entire integer line, with a finite alphabet allowed to depend on k.",
+      "definitions": "A function from the integers gives one letter at each index of a bi-infinite word. Every finite alphabet can be relabelled by Fin r.",
+      "dependencies": "Relabelling letters by a bijection preserves equality of letters and their occurrence counts. No structure on the alphabet is presumed.",
+      "hypotheses": "The domain is all of ℤ and Fin r is finite. The existence of w makes this alphabet nonempty because w 0 is a letter.",
+      "nonvacuity": "The domain of words is inhabited, for instance by the constant function into Fin 1. Nonperiodicity is a separate required conclusion.",
+      "quantifiers": "After fixing k, the cardinality r and the word w over that same alphabet are existentially bound together.",
+      "scope_and_credit": "The finite nonempty alphabet and bi-infinite word come from §2.1 of the journal paper and apply to the wording of Problem 6.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Block zero compares with itself and is included. The last offset in block 2*k−1 is l−1, giving the stated right endpoint even at negative cuts.",
+      "clause": "centered-power",
+      "conclusion": "The first factor index is i-l*k+1 and the last is i+l*k. The two middle blocks meet exactly at the cut between i and i+1.",
+      "definitions": "The j-th block starts at i-l*k+1+j*l and uses l consecutive offsets. Equality of each block count to the first gives all pairwise count equalities.",
+      "dependencies": "List.ofFn enumerates Fin l offsets and List.count measures occurrences. The target uses only Mathlib and the finite alphabet instances.",
+      "hypotheses": "Each block has positive length l. The outer restriction k ≥ 1 makes the number of blocks positive and even.",
+      "nonvacuity": "For positive k and l a constant word realizes the count identities at every cut, showing that the local constraint is attainable.",
+      "quantifiers": "At fixed w, k, l and i, the predicate compares every block index j below 2*k and every letter a in the alphabet.",
+      "scope_and_credit": "Section 2.2 supplies the nonempty power, block-length convention and cut indexing. The predicate compares letter counts within each factor.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both candidates cannot be nonpositive when cut zero is covered. An unusable slot can be replaced by a repeat of the other length.",
+      "clause": "fixed-lengths-at-each-cut",
+      "conclusion": "The witness requires coverage of every integer cut by one or both of the same two globally fixed candidate lengths.",
+      "definitions": "A length is the size of one nonempty block. The power using either length is the centered abelian power defined just above the witness.",
+      "dependencies": "This clause applies the previously defined akpCenteredAbelianPower at the same k and i for each globally bound candidate.",
+      "hypotheses": "Each candidate in the formal witness is positive. A candidate integer that is nonpositive in the source can never realize a local power.",
+      "nonvacuity": "Every cut in a constant bi-infinite word is covered by length one. Nonperiodicity gives the separate mathematical obstruction.",
+      "quantifiers": "The word and both lengths are chosen before the universal quantifier over i. The disjunction is evaluated separately at each cut.",
+      "scope_and_credit": "The two-length condition comes from the question in §6. The three permitted lengths in Theorem 3.2 and the one-sided Theorem 5.2 have distinct hypotheses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal positive lengths, disjunctions with both sides true, and an unused candidate are all permitted by the formula.",
+      "clause": "repeat-and-cut-choice",
+      "conclusion": "Repeating an available positive length preserves exactly the cut condition for a witness using only that length.",
+      "definitions": "The local disjunction expresses a set of at most two allowed lengths, since its two arguments may coincide.",
+      "dependencies": "The equivalence when repeating a length is the elementary identity P ∨ P ↔ P. Positivity of actual blocks follows from §2.2.",
+      "hypotheses": "The source requires a nonempty realized power and has no distinctness or mandatory-use condition on the two given integers.",
+      "nonvacuity": "The admissible pair (1,1) is a legal choice. A one-letter constant word satisfies the local condition for this pair at any positive k.",
+      "quantifiers": "The pair is existential and precedes the cut quantifier. There is no further requirement that each of the two choices be used.",
+      "scope_and_credit": "The paragraph after Problem 6.2 notes that one length forces ordinary periodicity. That observation does not impose distinctness on the question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The period zero is excluded. All integer indices are tested, including negative indices. The least positive period is immaterial.",
+      "clause": "ordinary-nonperiodicity",
+      "conclusion": "The affirmative witness requires the conjunction of cut coverage and ordinary nonperiodicity, with the latter expressed by ¬ akpOrdinaryPeriodic w.",
+      "definitions": "A positive shift fixing every letter is equivalent to being a bi-infinite repetition of one nonempty finite block, as defined in §2.1.",
+      "dependencies": "The ordinary period uses pointwise letter equality and the integer embedding of a positive natural shift. The target has no upstream proof dependency.",
+      "hypotheses": "The word in the period predicate is the same w as in the centered-power condition, and the admissible shift p is strictly positive.",
+      "nonvacuity": "A word that is 1 only at index zero is nonperiodic. This shows nonperiodicity has content independently of the local cut hypotheses.",
+      "quantifiers": "Ordinary periodicity existentially chooses one positive p and requires equality at every integer n. The witness negates that entire statement.",
+      "scope_and_credit": "The meaning of nonperiodic is inherited from §2.1 and used in §6.2. The TrureTuring theorem provides the later negative answer.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8ec16adf64c41f1f55fa47ed152c2f85f4233731ad583b04f8de55320cdcc202",
+  "repository": "lean4human/L4H-20261210-123819-FBCE-AKPTwoCenteredAbelianPeriods",
+  "reviewer_operation": "site-review-GuE6BCTleLW2ZeIyQnUmwGTQzCbVHaNINnKIDN2u254",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Open problem 6.2 on printed p. 14 is read together with Sections 2.1–2.2 on pp. 4–6. The six anchored clauses account for the arbitrary positive k, finite nonempty alphabet, integer cut and exact factor, equality of letter counts, globally chosen lengths with a cutwise alternative, and ordinary nonperiodicity. The paper leaves the centered two-length case open and explicitly answers the one-sided analogue with Theorem 5.2. The distinct requests in 6.1 and 6.3 and the later fixed TrureTuring disproof are separately attributed.",
+  "source_digest": "bad1dd450ef9c3e9799858a8b62f1fe151a5034e5f697b20be466f4563a2bd80",
+  "target_id": "proposition"
+}
